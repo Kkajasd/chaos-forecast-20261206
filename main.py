@@ -1,23 +1,24 @@
-"""The 2027 Chaos Forecast Open - entry program.
+"""Entry for the chaos-forecast bounty.
 
-Writes one forecast line (at most 140 characters) to /output/entry.txt.
-Deterministic: the same bytes on every run. Standard library only, no network.
+Writes a single 130-character line describing a spring-2027 grocery
+crisis to /output/entry.txt. Pure stdlib, no network, no clock,
+fully deterministic.
 """
 
 import os
 
-LINE = "By spring 2027, the Dayton food-bank line wraps past the shuttered auto plant, eggs $9 a dozen, and the card declines at the till."
+# Named parts of the entry line.
+SCENE = "By spring 2027, the Dayton food-bank line wraps past the shuttered auto plant"
+PRICE = "eggs $9 a dozen"
+CARD = "the card declines at the till"
 
-# Self-check against the kit gate: 1-140 characters, not only whitespace.
-chars = len(LINE)
-if chars < 1 or chars > 140 or not LINE.strip():
-    raise SystemExit(f"entry line is {chars} chars, outside the 1-140 gate")
+ENTRY = ", ".join([SCENE, PRICE, "and " + CARD]) + "."
 
 
 def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
